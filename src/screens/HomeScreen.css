@@ -75,6 +75,7 @@
 .overview-card:hover   { border-color: #b794f4; }
 .flashcard-card:hover  { border-color: #63b3ed; }
 .quiz-card:hover       { border-color: #68d391; }
+.drawing-card:hover    { border-color: #e8c547; }
 
 .mode-icon {
   font-size: 2.5rem;

@@ -27,10 +27,16 @@ font is Copyright 2022 The Noto Project Authors and redistributed under
 license with redistributions; the app links to the bundled license.
 
 **These are font-rendered prototypes, not validated handwriting references.**
-Two weights do not constitute two reviewed handwriting examples. Scored
-drawing recognition is not implemented and must remain blocked until all
-30 consonants have licensed, reviewed reference coverage and the quality
-gate in [DRAWING-QUIZ-PLAN.md](DRAWING-QUIZ-PLAN.md) is met.
+Two weights do not constitute two reviewed handwriting examples. The app
+includes unscored drawing practice: it keeps strokes in the browser, then
+reveals the reference glyph for visual comparison. An optional Ghost guide
+level displays a faint outline behind the ink for tracing; the guide is not
+part of the captured drawing. Its brush scales with the guide and approximates
+the thickness of the font's main strokes; the font itself has varying stroke
+widths. It does not recognize or grade handwriting.
+Scored drawing recognition must remain blocked until all 30 consonants have
+licensed, reviewed reference coverage and the quality gate in
+[DRAWING-QUIZ-PLAN.md](DRAWING-QUIZ-PLAN.md) is met.
 
 ## Fixture status and voluntary intake
 
@@ -74,7 +80,16 @@ Before adding human fixtures or handwriting references:
    Expand reviewed coverage beyond the prototype confusion pairs and
    record sample counts and gaps per consonant/device before release.
 
-No user drawings are automatically collected. The app has no drawing
-capture, upload, storage, analytics, or fixture-ingestion path. Future
-drawing input must remain local and ephemeral; voluntary fixture intake
-must remain a separate, explicit process, never a gameplay side effect.
+Practice drawings remain in transient browser memory and are discarded when
+the screen is left; they are not uploaded, saved, analyzed by a service, or
+automatically collected as fixtures. Voluntary fixture intake must remain a
+separate, explicit process, never a gameplay side effect.
+
+## Automated tests
+
+The drawing evaluator tests run in Chromium through Playwright against the
+Vite-served module, so the evaluator code executes in a browser. Install the
+browser once with `npx playwright install chromium`, then run `npm test`.
+Use `npm run test:trace` to record Playwright traces for inspection with
+`npx playwright show-trace <trace.zip>`. These synthetic smoke tests verify
+prototype behavior only; they do not measure handwriting recognition quality.

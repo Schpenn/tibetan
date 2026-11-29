@@ -1,0 +1,145 @@
+.drawing-quiz-screen {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 22px;
+  padding: 32px 20px 48px;
+  max-width: 760px;
+  margin: 0 auto;
+}
+
+.drawing-quiz-screen .screen-header {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  width: 100%;
+}
+
+.drawing-mode-note {
+  max-width: 620px;
+  margin: 0;
+  color: #a0aec0;
+  font-size: 0.82rem;
+  text-align: center;
+}
+
+.drawing-prompt {
+  margin: 0;
+  color: #fff;
+  font-size: clamp(1.35rem, 5vw, 2rem);
+  text-align: center;
+}
+
+.drawing-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 18px;
+  width: 100%;
+}
+
+.drawing-example {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: 18px;
+  border: 1px solid #2d3748;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #1a1a2e, #16213e);
+  text-align: center;
+}
+
+.drawing-example h2 {
+  margin: 0;
+  color: #a0aec0;
+  font-size: 0.9rem;
+}
+
+.drawing-example-glyph {
+  color: #e8c547;
+  font-size: 5rem;
+  line-height: 1.2;
+}
+
+.drawing-example p {
+  margin: 0;
+  color: #a0aec0;
+  font-size: 0.8rem;
+  line-height: 1.5;
+}
+
+.drawing-feedback {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 16px;
+  border: 1px solid #4a5568;
+  border-radius: 14px;
+  background: #1a1a2e;
+  text-align: center;
+}
+
+.drawing-feedback p {
+  margin: 0;
+  color: #e2e8f0;
+  line-height: 1.5;
+}
+
+.drawing-next-btn,
+.drawing-back-btn {
+  padding: 11px 22px;
+  border: 0;
+  border-radius: 10px;
+  font-size: 0.95rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.drawing-next-btn {
+  background: #e8c547;
+  color: #1a1a2e;
+}
+
+.drawing-next-btn:hover {
+  background: #f6ad55;
+}
+
+.drawing-back-btn {
+  background: #2d3748;
+  color: #e2e8f0;
+}
+
+.drawing-complete {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+  padding: 56px 20px;
+  text-align: center;
+}
+
+.drawing-complete-icon {
+  font-size: 4rem;
+}
+
+.drawing-complete h1,
+.drawing-complete p {
+  margin: 0;
+}
+
+.drawing-complete h1 {
+  color: #fff;
+}
+
+.drawing-complete p {
+  color: #a0aec0;
+}
+
+.drawing-complete-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+}

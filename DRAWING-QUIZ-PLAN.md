@@ -94,11 +94,12 @@ and failures.
 
 **Prototype status:** `src/utils/evaluateDrawing.ts` implements deterministic
 normalization and symmetric raster-distance comparison, with internal
-prototype-only thresholds. Tests exercise distinct bitmap shapes and the
-available labeled synthetic blank, tiny-mark, and scribble recipes. They do not
-establish handwriting recognition quality. `HUMAN_DRAWING_FIXTURES` remains
-empty; representative approved and incorrect handwriting, expert-reviewed
-references, and calibration are still required before considering scored play.
+prototype-only thresholds. Playwright tests exercise the evaluator in Chromium
+using distinct bitmap shapes and the available labeled synthetic blank,
+tiny-mark, and scribble recipes. They do not establish handwriting recognition
+quality. `HUMAN_DRAWING_FIXTURES` remains empty; representative approved and
+incorrect handwriting, expert-reviewed references, and calibration are still
+required before considering scored play.
 
 ## Step 3: Calibrate and make a recognition go/no-go decision
 
@@ -129,25 +130,26 @@ keeps the feature unscored pending further work.
 Create a reusable component, for example `src/components/DrawingCanvas.tsx`,
 with matching styles.
 
-- [ ] Capture strokes as logical coordinates using Pointer Events for mouse,
+- [x] Capture strokes as logical coordinates using Pointer Events for mouse,
       touch, and stylus input.
-- [ ] Use pointer capture and handle pointer cancellation without leaving a
+- [x] Use pointer capture and handle pointer cancellation without leaving a
       drawing permanently in progress.
-- [ ] Prevent page scrolling only inside the drawing area.
-- [ ] Handle device pixel ratio and canvas resizing without losing or distorting
+- [x] Prevent page scrolling only inside the drawing area.
+- [x] Handle device pixel ratio and canvas resizing without losing or distorting
       existing strokes.
-- [ ] Use a consistent brush width; pressure-sensitive grading is out of scope.
-- [ ] Add Undo and Clear controls.
-- [ ] Keep strokes separate from the displayed bitmap so undo and redraw are
+- [x] Use a consistent brush width; pressure-sensitive grading is out of scope.
+- [x] Add Undo and Clear controls.
+- [x] Keep strokes separate from the displayed bitmap so undo and redraw are
       reliable.
-- [ ] Export only the user's ink for evaluation, excluding guides, backgrounds,
+- [x] Export only the user's ink for evaluation, excluding guides, backgrounds,
       and feedback overlays.
-- [ ] Disable drawing and editing while checking or after a valid submission.
-- [ ] Provide an accessible canvas label, instructions, keyboard-operable
+- [x] Disable drawing and editing while checking or after a valid submission.
+- [x] Provide an accessible canvas label, instructions, keyboard-operable
       controls, and a clear description of the drawing interaction's limitations.
 
 **Done when:** drawing, undo, clear, resize, and cancellation work on desktop
-and mobile without corrupting the captured answer.
+and mobile without corrupting the captured answer. The current unscored flow
+uses the captured ink only in memory to reveal the example; it does not grade it.
 
 ## Step 5: Extend session state and scoring
 
@@ -225,10 +227,12 @@ and does not change navigation or results for other modes.
 
 ## Step 8: Verify behavior and release readiness
 
-The repository has build and lint scripts. The matcher prototype uses Node's
-built-in test runner and TypeScript type stripping for focused tests without
-adding a test dependency.
+The repository has build and lint scripts. Focused evaluator tests use
+Playwright in Chromium against the Vite-served module, so the matcher executes
+in a browser rather than only in Node. These synthetic tests are smoke checks,
+not evidence of handwriting accuracy.
 
+- [x] Run the focused evaluator cases in Chromium using Playwright.
 - [ ] Test normalization across drawing positions, scales, and input dimensions.
 - [ ] Test the matcher with labeled acceptable, incorrect, confusing, malformed,
       tiny, scribbled, and blank samples.
@@ -266,3 +270,16 @@ existing-mode regressions have been verified.
 
 Canvas work can proceed independently after the input format is agreed, but
 scored release depends on the recognition quality gate.
+
+## Implementation status (2026-11-29)
+
+The app now offers a consonant-only drawing practice flow with pointer-based
+ink, undo/clear, resize and high-DPI redraw, a revealed Uchen font example,
+and per-letter progression. Its optional Ghost guide level draws a faint
+reference outline behind the ink; the guide is excluded from the ink raster.
+Ink is kept in memory only and is not persisted or sent anywhere. The
+interaction is intentionally **unscored**: the available references and
+fixtures do not meet the recognition release gate above. The prototype
+evaluator is not used by gameplay. Steps 3, 5's exact scoring, 6's recognition
+feedback, and scored release verification remain blocked on reviewed human
+references and held-out handwriting evaluation.

@@ -5,9 +5,10 @@ interface Props {
   onOverview: () => void;
   onFlashcard: () => void;
   onQuiz: () => void;
+  onDrawingQuiz: () => void;
 }
 
-export function HomeScreen({ onOverview, onFlashcard, onQuiz }: Props) {
+export function HomeScreen({ onOverview, onFlashcard, onQuiz, onDrawingQuiz }: Props) {
   return (
     <div className="home">
       <div className="home-hero">
@@ -16,7 +17,7 @@ export function HomeScreen({ onOverview, onFlashcard, onQuiz }: Props) {
           <span className="subtitle">Learn Tibetan Script</span>
         </h1>
         <p className="home-desc">
-          Master the Tibetan alphabet through flashcards and quizzes.
+          Master the Tibetan alphabet through flashcards, quizzes, and drawing practice.
         </p>
       </div>
 
@@ -35,6 +36,11 @@ export function HomeScreen({ onOverview, onFlashcard, onQuiz }: Props) {
           <span className="mode-icon">⚡</span>
           <h2>Quiz</h2>
           <p>Test your knowledge. Pick the correct romanization and earn points!</p>
+        </button>
+        <button className="mode-card drawing-card" onClick={onDrawingQuiz}>
+          <span className="mode-icon">✍️</span>
+          <h2>Drawing practice</h2>
+          <p>Practice drawing consonants and compare with font-rendered examples. Unscored.</p>
         </button>
       </div>
 

@@ -7,6 +7,7 @@ import { SetupScreen } from './screens/SetupScreen';
 import { FlashcardScreen } from './screens/FlashcardScreen';
 import { QuizScreen } from './screens/QuizScreen';
 import { ResultsScreen } from './screens/ResultsScreen';
+import { DrawingQuizScreen } from './screens/DrawingQuizScreen';
 
 function App() {
   const {
@@ -15,16 +16,24 @@ function App() {
     startFlashcard,
     startOverview,
     setupQuiz,
+    setupDrawingQuiz,
     startQuiz,
+    startDrawingQuiz,
     goHome,
     nextCard,
+    nextDrawingQuestion,
     answerQuiz,
   } = useGameState(CONSONANTS);
 
   return (
     <div className="app">
       {state.mode === 'home' && (
-        <HomeScreen onOverview={() => startOverview(ALL_LETTERS)} onFlashcard={setupFlashcard} onQuiz={setupQuiz} />
+        <HomeScreen
+          onOverview={() => startOverview(ALL_LETTERS)}
+          onFlashcard={setupFlashcard}
+          onQuiz={setupQuiz}
+          onDrawingQuiz={setupDrawingQuiz}
+        />
       )}
       {state.mode === 'overview' && (
         <OverviewScreen onBack={goHome} />
@@ -47,6 +56,18 @@ function App() {
           onBack={goHome}
         />
       )}
+      {state.mode === 'drawing-setup' && (
+        <SetupScreen
+          title="Drawing practice"
+          icon="✍️"
+          description="Draw each consonant, then compare your work with a font-rendered example. Practice is unscored."
+          consonantsOnly
+          onStart={(letters, count, _direction, guidedDrawing) =>
+            startDrawingQuiz(letters, count, guidedDrawing)
+          }
+          onBack={goHome}
+        />
+      )}
       {state.mode === 'flashcard' && (
         <FlashcardScreen
           letters={state.letters}
@@ -65,6 +86,19 @@ function App() {
           streak={state.streak}
           onAnswer={answerQuiz}
           onBack={goHome}
+        />
+      )}
+      {(state.mode === 'drawing-quiz' || state.mode === 'drawing-results') && (
+        <DrawingQuizScreen
+          letters={state.letters}
+          currentIndex={state.currentIndex}
+          mode={state.mode}
+          guidedDrawing={state.guidedDrawing}
+          onNext={nextDrawingQuestion}
+          onBack={goHome}
+          onReplay={() =>
+            startDrawingQuiz(CONSONANTS, state.letters.length, state.guidedDrawing)
+          }
         />
       )}
       {state.mode === 'results' && (

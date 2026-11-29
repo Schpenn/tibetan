@@ -121,6 +121,53 @@
   font-weight: 600;
 }
 
+.drawing-level-picker {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: min(100%, 380px);
+  margin: 0;
+  padding: 14px;
+  border: 1px solid #2d3748;
+  border-radius: 14px;
+  background: #1a1a2e;
+}
+
+.drawing-level-picker legend {
+  padding: 0 6px;
+}
+
+.drawing-level-option {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 10px;
+  border-radius: 10px;
+  color: #e2e8f0;
+  cursor: pointer;
+}
+
+.drawing-level-option:has(input:checked) {
+  background: #25243a;
+  outline: 1px solid #e8c547;
+}
+
+.drawing-level-option input {
+  margin-top: 3px;
+  accent-color: #e8c547;
+}
+
+.drawing-level-option span {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.drawing-level-option small {
+  color: #a0aec0;
+  line-height: 1.4;
+}
+
 .count-picker {
   display: flex;
   flex-direction: column;

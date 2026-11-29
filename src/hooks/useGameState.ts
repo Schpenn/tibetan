@@ -9,6 +9,9 @@ export type GameMode =
   | 'flashcard'
   | 'quiz-setup'
   | 'quiz'
+  | 'drawing-setup'
+  | 'drawing-quiz'
+  | 'drawing-results'
   | 'results';
 
 export type Direction = 'tibetan-to-wylie' | 'wylie-to-tibetan';
@@ -23,6 +26,7 @@ export interface GameState {
   bestStreak: number;
   totalAnswered: number;
   wrongAnswers: TibetanLetter[];
+  guidedDrawing: boolean;
 }
 
 export function useGameState(allLetters: TibetanLetter[]) {
@@ -36,6 +40,7 @@ export function useGameState(allLetters: TibetanLetter[]) {
     bestStreak: 0,
     totalAnswered: 0,
     wrongAnswers: [],
+    guidedDrawing: false,
   });
 
   const setupFlashcard = useCallback(() => {
@@ -65,6 +70,10 @@ export function useGameState(allLetters: TibetanLetter[]) {
     setState(s => ({ ...s, mode: 'quiz-setup' }));
   }, []);
 
+  const setupDrawingQuiz = useCallback(() => {
+    setState(s => ({ ...s, mode: 'drawing-setup' }));
+  }, []);
+
   const startQuiz = useCallback((letters: TibetanLetter[], count?: number, direction: Direction = 'tibetan-to-wylie') => {
     setState(s => ({
       ...s,
@@ -80,6 +89,26 @@ export function useGameState(allLetters: TibetanLetter[]) {
     }));
   }, []);
 
+  const startDrawingQuiz = useCallback((
+    letters: TibetanLetter[],
+    count?: number,
+    guidedDrawing = false,
+  ) => {
+    setState(s => ({
+      ...s,
+      mode: 'drawing-quiz',
+      letters: randomSample(letters, count ?? letters.length),
+      direction: 'wylie-to-tibetan',
+      currentIndex: 0,
+      score: 0,
+      streak: 0,
+      bestStreak: 0,
+      totalAnswered: 0,
+      wrongAnswers: [],
+      guidedDrawing,
+    }));
+  }, []);
+
   const goHome = useCallback(() => {
     setState(s => ({ ...s, mode: 'home' }));
   }, []);
@@ -88,6 +117,15 @@ export function useGameState(allLetters: TibetanLetter[]) {
     setState(s => {
       const next = s.currentIndex + 1;
       if (next >= s.letters.length) return { ...s, mode: 'results' };
+      return { ...s, currentIndex: next };
+    });
+  }, []);
+
+  const nextDrawingQuestion = useCallback(() => {
+    setState(s => {
+      if (s.mode !== 'drawing-quiz') return s;
+      const next = s.currentIndex + 1;
+      if (next >= s.letters.length) return { ...s, mode: 'drawing-results' };
       return { ...s, currentIndex: next };
     });
   }, []);
@@ -120,9 +158,12 @@ export function useGameState(allLetters: TibetanLetter[]) {
     startFlashcard,
     startOverview,
     setupQuiz,
+    setupDrawingQuiz,
     startQuiz,
+    startDrawingQuiz,
     goHome,
     nextCard,
+    nextDrawingQuestion,
     answerQuiz,
   };
 }
